@@ -53,6 +53,10 @@ Mini-SuperMarket-hotensinhvien/
 │   └── FormCustomerManagement.cs       # Giao diện Quản lý Khách hàng (CRUD & Search)
 │
 └── README.md                           # Tài liệu mô tả dự án
+
+---
+
+
 🚀 5. Hướng dẫn Chạy và Kiểm thử Dự án
 Cách chạy đồng thời cả 2 Project trên Visual Studio
 Mở tệp .sln bằng Visual Studio.
@@ -63,6 +67,10 @@ MiniSupermarket.API  Start
 MiniSupermarket.WinForms  Start
 Nhấn Apply  OK, sau đó nhấn F5 để khởi chạy đồng thời Web API (Swagger UI) và giao diện WinForms.
 Lưu ý: Đảm bảo số cổng (Port) trong BaseAddress (ví dụ: https://localhost:7123/api/) tại FormCategoryManagement.cs và FormCustomerManagement.cs trùng khớp với cổng HTTPS đang chạy của MiniSupermarket.API.
+
+---
+
+
 👨‍💻 6. Tác giả
 Họ tên sinh viên: Nguyễn Văn Cường
 Mã sinh viên: 2124110194

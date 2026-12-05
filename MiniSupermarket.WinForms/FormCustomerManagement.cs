@@ -216,6 +216,11 @@ namespace MiniSupermarket.WinForms
             }
         }
 
+        private void btnBack_Click(object sender, EventArgs e)
+        {
+            this.Close(); // Kết hợp với Cách 1 ở trên, lệnh này sẽ đóng form con và tự mở lại FormMain
+        }
+
         // Xóa trắng ô nhập liệu
         private void ClearInputs()
         {

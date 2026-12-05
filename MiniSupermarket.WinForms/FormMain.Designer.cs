@@ -15,75 +15,90 @@
 
         private void InitializeComponent()
         {
-            this.lblTitle = new System.Windows.Forms.Label();
-            this.btnForm1 = new System.Windows.Forms.Button();
-            this.btnForm2 = new System.Windows.Forms.Button();
-            this.SuspendLayout();
-
+            lblTitle = new Label();
+            btnForm1 = new Button();
+            btnForm2 = new Button();
+            btnLogout = new Button();
+            SuspendLayout();
             // 
             // lblTitle
             // 
-            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
-            this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(0, 128, 128);
-            this.lblTitle.Location = new System.Drawing.Point(20, 20);
-            this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(320, 35);
-            this.lblTitle.TabIndex = 0;
-            this.lblTitle.Text = "CHỌN CHỨC NĂNG";
-            this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-
+            lblTitle.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblTitle.ForeColor = Color.FromArgb(0, 128, 128);
+            lblTitle.Location = new Point(20, 20);
+            lblTitle.Name = "lblTitle";
+            lblTitle.Size = new Size(320, 35);
+            lblTitle.TabIndex = 0;
+            lblTitle.Text = "CHỌN CHỨC NĂNG";
+            lblTitle.TextAlign = ContentAlignment.MiddleCenter;
             // 
-            // btnForm1 (Nút 1: Quản lý Nhóm hàng)
+            // btnForm1
             // 
-            this.btnForm1.BackColor = System.Drawing.Color.FromArgb(0, 128, 128);
-            this.btnForm1.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnForm1.FlatAppearance.BorderSize = 0;
-            this.btnForm1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnForm1.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            this.btnForm1.ForeColor = System.Drawing.Color.White;
-            this.btnForm1.Location = new System.Drawing.Point(40, 75);
-            this.btnForm1.Name = "btnForm1";
-            this.btnForm1.Size = new System.Drawing.Size(280, 45);
-            this.btnForm1.TabIndex = 1;
-            this.btnForm1.Text = "Quản lý Nhóm hàng";
-            this.btnForm1.UseVisualStyleBackColor = false;
-            this.btnForm1.Click += new System.EventHandler(this.btnForm1_Click);
-
+            btnForm1.BackColor = Color.FromArgb(0, 128, 128);
+            btnForm1.Cursor = Cursors.Hand;
+            btnForm1.FlatAppearance.BorderSize = 0;
+            btnForm1.FlatStyle = FlatStyle.Flat;
+            btnForm1.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnForm1.ForeColor = Color.White;
+            btnForm1.Location = new Point(40, 75);
+            btnForm1.Name = "btnForm1";
+            btnForm1.Size = new Size(280, 45);
+            btnForm1.TabIndex = 1;
+            btnForm1.Text = "Quản lý danh mục";
+            btnForm1.UseVisualStyleBackColor = false;
+            btnForm1.Click += btnForm1_Click;
             // 
-            // btnForm2 (Nút 2: Form thứ 2 của bạn)
+            // btnForm2
             // 
-            this.btnForm2.BackColor = System.Drawing.Color.FromArgb(0, 128, 128);
-            this.btnForm2.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnForm2.FlatAppearance.BorderSize = 0;
-            this.btnForm2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnForm2.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            this.btnForm2.ForeColor = System.Drawing.Color.White;
-            this.btnForm2.Location = new System.Drawing.Point(40, 135);
-            this.btnForm2.Name = "btnForm2";
-            this.btnForm2.Size = new System.Drawing.Size(280, 45);
-            this.btnForm2.TabIndex = 2;
-            this.btnForm2.Text = "Quản lý khách hàng";
-            this.btnForm2.UseVisualStyleBackColor = false;
-            this.btnForm2.Click += new System.EventHandler(this.btnForm2_Click);
-
+            btnForm2.BackColor = Color.FromArgb(0, 128, 128);
+            btnForm2.Cursor = Cursors.Hand;
+            btnForm2.FlatAppearance.BorderSize = 0;
+            btnForm2.FlatStyle = FlatStyle.Flat;
+            btnForm2.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnForm2.ForeColor = Color.White;
+            btnForm2.Location = new Point(40, 135);
+            btnForm2.Name = "btnForm2";
+            btnForm2.Size = new Size(280, 45);
+            btnForm2.TabIndex = 2;
+            btnForm2.Text = "Quản lý khách hàng";
+            btnForm2.UseVisualStyleBackColor = false;
+            btnForm2.Click += btnForm2_Click;
+            // 
+            // btnLogout
+            // 
+            btnLogout.BackColor = Color.FromArgb(200, 50, 50);
+            btnLogout.Cursor = Cursors.Hand;
+            btnLogout.FlatAppearance.BorderSize = 0;
+            btnLogout.FlatStyle = FlatStyle.Flat;
+            btnLogout.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnLogout.ForeColor = Color.White;
+            btnLogout.Location = new Point(40, 195);
+            btnLogout.Name = "btnLogout";
+            btnLogout.Size = new Size(280, 45);
+            btnLogout.TabIndex = 3;
+            btnLogout.Text = "Đăng xuất";
+            btnLogout.UseVisualStyleBackColor = false;
+            btnLogout.Click += btnLogout_Click;
             // 
             // FormMain
             // 
-            this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(360, 220);
-            this.Controls.Add(this.btnForm2);
-            this.Controls.Add(this.btnForm1);
-            this.Controls.Add(this.lblTitle);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
-            this.MaximizeBox = false;
-            this.Name = "FormMain";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Menu chính";
-            this.ResumeLayout(false);
+            BackColor = Color.White;
+            ClientSize = new Size(360, 270);
+            Controls.Add(btnLogout);
+            Controls.Add(btnForm2);
+            Controls.Add(btnForm1);
+            Controls.Add(lblTitle);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
+            Name = "FormMain";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Menu chính";
+            ResumeLayout(false);
         }
 
         private System.Windows.Forms.Label lblTitle;
         private System.Windows.Forms.Button btnForm1;
         private System.Windows.Forms.Button btnForm2;
+        private System.Windows.Forms.Button btnLogout;
     }
 }

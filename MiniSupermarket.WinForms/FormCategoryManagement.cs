@@ -27,9 +27,19 @@ namespace MiniSupermarket.WinForms
             return client;
         }
 
-        // Sự kiện Form vừa bật lên: Tự động tải dữ liệu từ API lên bảng
+        // Sự kiện Form vừa bật lên: Phân quyền và tự động tải dữ liệu từ API lên bảng
         private async void FormCategoryManagement_Load(object sender, EventArgs e)
         {
+            // Phân quyền giao diện: Chỉ Admin mới được phép thao tác Thêm, Sửa, Xóa
+            if (SessionManager.CurrentRole != "Admin")
+            {
+                btnAdd.Enabled = false;
+                btnUpdate.Enabled = false;
+                btnDelete.Enabled = false;
+            }
+
+            this.Text = $"Quản lý Nhóm hàng - Quyền hiện tại: {SessionManager.CurrentRole}";
+
             await LoadDataAsync();
         }
 
@@ -198,9 +208,10 @@ namespace MiniSupermarket.WinForms
                 MessageBox.Show("Lỗi quyền truy cập hoặc mất kết nối: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
         private void btnBack_Click(object sender, EventArgs e)
         {
-            this.Close(); // Kết hợp với Cách 1 ở trên, lệnh này sẽ đóng form con và tự mở lại FormMain
+            this.Close();
         }
 
         // Hàm phụ trợ: Xóa trắng các ô nhập liệu sau khi thao tác xong

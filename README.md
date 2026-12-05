@@ -1,9 +1,7 @@
 # 🛒 HỆ THỐNG QUẢN LÝ SIÊU THỊ MINI (MINISUPERMARKET SYSTEM)
 
 
-> **Môn học:** Lập trình Ứng dụng .NET Core (Mã môn: 229162)  
-> **Bài thực hành:** Buổi 1 – Xây dựng RESTful Web API (In-Memory) & Kết nối WinForms Client (CRUD)
-
+> **Môn học:** Lập trình Ứng dụng .NET Core (Mã môn: 229162)
 
 ---
 
@@ -27,8 +25,17 @@ Dự án được tổ chức theo mô hình phân tầng chuẩn mực gồm 2 
 
 ---
 
+## 🔐 3. Tính năng Bảo mật & Phân quyền (JWT)
+Hệ thống áp dụng cơ chế xác thực không trạng thái (Stateless) với **JWT Bearer Token**:
+- **Đăng nhập & Cấp phát Token (`AuthController`):** Kiểm tra tài khoản/mật khẩu từ danh sách người dùng hệ thống và trả về chuỗi JWT chứa `Claims` (`Name`, `Role`) cùng thời hạn sử dụng.
+- **Bảo vệ Endpoint:** Các API nghiệp vụ (`CategoriesController`, `CustomersController`) được bảo vệ bởi `[Authorize]`. Thao tác xem dữ liệu (`GET`) cho phép cả `Admin` và `Cashier`, trong khi các thao tác thay đổi dữ liệu (`POST`, `PUT`, `DELETE`) chỉ cấp quyền cho vai trò `Admin`.
+- **Quản lý Phiên trên Client (`SessionManager`):** Lưu trữ `JwtToken`, `CurrentUsername` và `CurrentRole` xuyên suốt phiên làm việc; tự động xóa dữ liệu phiên khi người dùng đăng xuất (`Logout`).
+- **Phân quyền Giao diện (UI Authorization):** Tự động vô hiệu hóa (Disable) các nút thao tác nhạy cảm (`Thêm`, `Sửa`, `Xóa`) trên `FormCategoryManagement` và `FormCustomerManagement` nếu tài khoản đăng nhập không phải `Admin`.
 
-## 📂 3. Cấu trúc Solution & Các phân hệ đã hoàn thành
+---
+
+
+## 📂 4. Cấu trúc Solution & Các phân hệ đã hoàn thành
 ```text
 Mini-SuperMarket-hotensinhvien/
 │
@@ -46,7 +53,7 @@ Mini-SuperMarket-hotensinhvien/
 │   └── FormCustomerManagement.cs       # Giao diện Quản lý Khách hàng (CRUD & Search)
 │
 └── README.md                           # Tài liệu mô tả dự án
-🚀 4. Hướng dẫn Chạy và Kiểm thử Dự án
+🚀 5. Hướng dẫn Chạy và Kiểm thử Dự án
 Cách chạy đồng thời cả 2 Project trên Visual Studio
 Mở tệp .sln bằng Visual Studio.
 Nhấp chuột phải vào tên Solution (trên cùng)  chọn Properties.
@@ -56,7 +63,7 @@ MiniSupermarket.API  Start
 MiniSupermarket.WinForms  Start
 Nhấn Apply  OK, sau đó nhấn F5 để khởi chạy đồng thời Web API (Swagger UI) và giao diện WinForms.
 Lưu ý: Đảm bảo số cổng (Port) trong BaseAddress (ví dụ: https://localhost:7123/api/) tại FormCategoryManagement.cs và FormCustomerManagement.cs trùng khớp với cổng HTTPS đang chạy của MiniSupermarket.API.
-👨‍💻 5. Tác giả
+👨‍💻 6. Tác giả
 Họ tên sinh viên: Nguyễn Văn Cường
 Mã sinh viên: 2124110194
 Lớp học phần: CCQ2411E

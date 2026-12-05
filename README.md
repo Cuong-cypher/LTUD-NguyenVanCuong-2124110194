@@ -57,7 +57,7 @@ Mini-SuperMarket-hotensinhvien/
 ---
 
 
-🚀 5. Hướng dẫn Chạy và Kiểm thử Dự án
+## 🚀 5. Hướng dẫn Chạy và Kiểm thử Dự án
 Cách chạy đồng thời cả 2 Project trên Visual Studio
 Mở tệp .sln bằng Visual Studio.
 Nhấp chuột phải vào tên Solution (trên cùng)  chọn Properties.
@@ -71,7 +71,7 @@ Lưu ý: Đảm bảo số cổng (Port) trong BaseAddress (ví dụ: https://lo
 ---
 
 
-👨‍💻 6. Tác giả
+## 👨‍💻 6. Tác giả
 Họ tên sinh viên: Nguyễn Văn Cường
 Mã sinh viên: 2124110194
 Lớp học phần: CCQ2411E

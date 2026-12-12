@@ -18,6 +18,7 @@
             lblTitle = new Label();
             btnForm1 = new Button();
             btnForm2 = new Button();
+            btnForm3 = new Button();
             btnLogout = new Button();
             SuspendLayout();
             // 
@@ -64,6 +65,22 @@
             btnForm2.UseVisualStyleBackColor = false;
             btnForm2.Click += btnForm2_Click;
             // 
+            // btnForm3
+            // 
+            btnForm3.BackColor = Color.FromArgb(0, 128, 128);
+            btnForm3.Cursor = Cursors.Hand;
+            btnForm3.FlatAppearance.BorderSize = 0;
+            btnForm3.FlatStyle = FlatStyle.Flat;
+            btnForm3.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnForm3.ForeColor = Color.White;
+            btnForm3.Location = new Point(40, 195);
+            btnForm3.Name = "btnForm3";
+            btnForm3.Size = new Size(280, 45);
+            btnForm3.TabIndex = 3;
+            btnForm3.Text = "Quản lý sản phẩm";
+            btnForm3.UseVisualStyleBackColor = false;
+            btnForm3.Click += btnForm3_Click;
+            // 
             // btnLogout
             // 
             btnLogout.BackColor = Color.FromArgb(200, 50, 50);
@@ -72,10 +89,10 @@
             btnLogout.FlatStyle = FlatStyle.Flat;
             btnLogout.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             btnLogout.ForeColor = Color.White;
-            btnLogout.Location = new Point(40, 195);
+            btnLogout.Location = new Point(40, 255);
             btnLogout.Name = "btnLogout";
             btnLogout.Size = new Size(280, 45);
-            btnLogout.TabIndex = 3;
+            btnLogout.TabIndex = 4;
             btnLogout.Text = "Đăng xuất";
             btnLogout.UseVisualStyleBackColor = false;
             btnLogout.Click += btnLogout_Click;
@@ -83,8 +100,9 @@
             // FormMain
             // 
             BackColor = Color.White;
-            ClientSize = new Size(360, 270);
+            ClientSize = new Size(360, 330);
             Controls.Add(btnLogout);
+            Controls.Add(btnForm3);
             Controls.Add(btnForm2);
             Controls.Add(btnForm1);
             Controls.Add(lblTitle);
@@ -99,6 +117,7 @@
         private System.Windows.Forms.Label lblTitle;
         private System.Windows.Forms.Button btnForm1;
         private System.Windows.Forms.Button btnForm2;
+        private System.Windows.Forms.Button btnForm3;
         private System.Windows.Forms.Button btnLogout;
     }
 }

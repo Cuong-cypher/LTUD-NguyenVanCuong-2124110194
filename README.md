@@ -1,4 +1,4 @@
-# 🛒 HỆ THỐNG QUẢN LÝ SIÊU THỊ MINI (MINISUPERMARKET SYSTEM)
+# 🛒 Hệ thống Quản lý Bán lẻ ứng dụng Lập trình Bất đồng bộ trong .NET Core -- Tạp hóa Tiện lợi Minh Khang
 
 > **Môn học:** Lập trình Ứng dụng .NET Core (Mã môn: 229162) 
 

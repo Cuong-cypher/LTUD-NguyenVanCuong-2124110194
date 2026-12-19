@@ -12,6 +12,16 @@ namespace MiniSupermarket.WinForms
         public FormProductManagement()
         {
             InitializeComponent();
+            ApplyThemeStyling();
+
+            txtKeyword.KeyDown += (s, e) =>
+            {
+                if (e.KeyCode == Keys.Enter)
+                {
+                    e.SuppressKeyPress = true;
+                    btnSearch_Click(s!, EventArgs.Empty);
+                }
+            };
 
             var handler = new HttpClientHandler
             {
@@ -24,6 +34,34 @@ namespace MiniSupermarket.WinForms
                 _httpClient.DefaultRequestHeaders.Authorization =
                     new AuthenticationHeaderValue("Bearer", SessionManager.JwtToken);
             }
+        }
+
+        private void ApplyThemeStyling()
+        {
+            pnlSearchCard.Paint += Card_Paint;
+            pnlFormCard.Paint += Card_Paint;
+            pnlTableCard.Paint += Card_Paint;
+
+            dgvProducts.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(15, 118, 110);
+            dgvProducts.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgvProducts.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            dgvProducts.ColumnHeadersDefaultCellStyle.Padding = new Padding(8, 0, 0, 0);
+
+            dgvProducts.DefaultCellStyle.BackColor = Color.White;
+            dgvProducts.DefaultCellStyle.ForeColor = Color.FromArgb(15, 23, 42);
+            dgvProducts.DefaultCellStyle.Font = new Font("Segoe UI", 9.5F);
+            dgvProducts.DefaultCellStyle.SelectionBackColor = Color.FromArgb(204, 251, 241);
+            dgvProducts.DefaultCellStyle.SelectionForeColor = Color.FromArgb(15, 23, 42);
+            dgvProducts.DefaultCellStyle.Padding = new Padding(8, 0, 0, 0);
+
+            dgvProducts.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 250, 252);
+        }
+
+        private static void Card_Paint(object? sender, PaintEventArgs e)
+        {
+            if (sender is not Panel panel) return;
+            using var pen = new Pen(Color.FromArgb(226, 232, 240), 1);
+            e.Graphics.DrawRectangle(pen, 0, 0, panel.Width - 1, panel.Height - 1);
         }
 
         private async void FormProductManagement_Load(object sender, EventArgs e)
@@ -39,8 +77,17 @@ namespace MiniSupermarket.WinForms
             if (!isAdmin)
             {
                 btnDelete.Enabled = false;
-                btnDelete.BackColor = Color.DimGray;
-                btnDelete.ForeColor = Color.LightGray;
+                btnDelete.BackColor = Color.FromArgb(148, 163, 184);
+
+                lblRoleInfo.Text = "Xóa: Chỉ Admin";
+                lblRoleInfo.BackColor = Color.FromArgb(254, 243, 199);
+                lblRoleInfo.ForeColor = Color.FromArgb(180, 83, 9);
+            }
+            else
+            {
+                lblRoleInfo.Text = "Quyền: Admin";
+                lblRoleInfo.BackColor = Color.FromArgb(204, 251, 241);
+                lblRoleInfo.ForeColor = Color.FromArgb(15, 118, 110);
             }
         }
 
@@ -75,7 +122,7 @@ namespace MiniSupermarket.WinForms
                 }
 
                 var products = await response.Content.ReadFromJsonAsync<List<ProductDto>>() ?? new();
-                BindGrid(products);
+                BindGrid(products, $"Tổng cộng: {products.Count} sản phẩm");
             }
             catch (Exception ex)
             {
@@ -83,7 +130,7 @@ namespace MiniSupermarket.WinForms
             }
         }
 
-        private void BindGrid(List<ProductDto> products)
+        private void BindGrid(List<ProductDto> products, string countText)
         {
             dgvProducts.DataSource = products.Select(p => new
             {
@@ -96,13 +143,43 @@ namespace MiniSupermarket.WinForms
                 CategoryName = p.Category?.CategoryName ?? ""
             }).ToList();
 
-            if (dgvProducts.Columns["ProductId"] != null) dgvProducts.Columns["ProductId"]!.HeaderText = "Mã SP";
-            if (dgvProducts.Columns["Barcode"] != null) dgvProducts.Columns["Barcode"]!.HeaderText = "Mã vạch";
-            if (dgvProducts.Columns["ProductName"] != null) dgvProducts.Columns["ProductName"]!.HeaderText = "Tên sản phẩm";
-            if (dgvProducts.Columns["Price"] != null) dgvProducts.Columns["Price"]!.HeaderText = "Giá bán";
-            if (dgvProducts.Columns["StockQuantity"] != null) dgvProducts.Columns["StockQuantity"]!.HeaderText = "Tồn kho";
-            if (dgvProducts.Columns["CategoryId"] != null) dgvProducts.Columns["CategoryId"]!.Visible = false;
-            if (dgvProducts.Columns["CategoryName"] != null) dgvProducts.Columns["CategoryName"]!.HeaderText = "Danh mục";
+            if (dgvProducts.Columns["ProductId"] != null)
+            {
+                dgvProducts.Columns["ProductId"]!.HeaderText = "Mã SP";
+                dgvProducts.Columns["ProductId"]!.FillWeight = 10;
+            }
+            if (dgvProducts.Columns["Barcode"] != null)
+            {
+                dgvProducts.Columns["Barcode"]!.HeaderText = "Mã vạch";
+                dgvProducts.Columns["Barcode"]!.FillWeight = 18;
+            }
+            if (dgvProducts.Columns["ProductName"] != null)
+            {
+                dgvProducts.Columns["ProductName"]!.HeaderText = "Tên sản phẩm";
+                dgvProducts.Columns["ProductName"]!.FillWeight = 30;
+            }
+            if (dgvProducts.Columns["Price"] != null)
+            {
+                dgvProducts.Columns["Price"]!.HeaderText = "Giá bán";
+                dgvProducts.Columns["Price"]!.DefaultCellStyle.Format = "N0";
+                dgvProducts.Columns["Price"]!.FillWeight = 14;
+            }
+            if (dgvProducts.Columns["StockQuantity"] != null)
+            {
+                dgvProducts.Columns["StockQuantity"]!.HeaderText = "Tồn kho";
+                dgvProducts.Columns["StockQuantity"]!.FillWeight = 10;
+            }
+            if (dgvProducts.Columns["CategoryId"] != null)
+            {
+                dgvProducts.Columns["CategoryId"]!.Visible = false;
+            }
+            if (dgvProducts.Columns["CategoryName"] != null)
+            {
+                dgvProducts.Columns["CategoryName"]!.HeaderText = "Danh mục";
+                dgvProducts.Columns["CategoryName"]!.FillWeight = 18;
+            }
+
+            lblCount.Text = countText;
         }
 
         private void dgvProducts_CellClick(object sender, DataGridViewCellEventArgs e)
@@ -232,7 +309,7 @@ namespace MiniSupermarket.WinForms
                 if (response.IsSuccessStatusCode)
                 {
                     var products = await response.Content.ReadFromJsonAsync<List<ProductDto>>() ?? new();
-                    BindGrid(products);
+                    BindGrid(products, $"Tìm thấy: {products.Count} sản phẩm");
                 }
             }
             catch (Exception ex)
@@ -241,7 +318,6 @@ namespace MiniSupermarket.WinForms
             }
         }
 
-        // Quay lại FormMain (đóng form hiện tại)
         private void btnBack_Click(object sender, EventArgs e)
         {
             this.Close();

@@ -15,6 +15,7 @@ namespace MiniSupermarket.API.Data
         public DbSet<User> Users { get; set; }
         public DbSet<Order> Orders { get; set; }
         public DbSet<OrderDetail> OrderDetails { get; set; }
+        public DbSet<DailyReport> DailyReports { get; set; }
 
         // Cấu hình dữ liệu mồi ban đầu (Data Seeding) cho Tạp hóa Tiện lợi Minh Khang
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -262,6 +263,24 @@ namespace MiniSupermarket.API.Data
                     new OrderDetail { OrderDetailId = 22, OrderId = 16, ProductId = 16, Quantity = 2, UnitPrice = 36000, LineTotal = 72000 }
                 );
             });
+
+            modelBuilder.Entity<DailyReport>().HasData(
+    new DailyReport { DailyReportId = 1, ReportDate = new DateTime(2026, 12, 1), TotalOrders = 1, TotalRevenue = 213000m, BestSellerName = "Sữa tươi Vinamilk 100% Có Đường 1L", BestSellerQuantity = 2, CreatedAt = new DateTime(2026, 12, 1, 17, 0, 0, DateTimeKind.Utc) },
+    new DailyReport { DailyReportId = 2, ReportDate = new DateTime(2026, 12, 2), TotalOrders = 2, TotalRevenue = 185000m, BestSellerName = "Mì gói Hảo Hảo Tôm Chua Cay", BestSellerQuantity = 10, CreatedAt = new DateTime(2026, 12, 2, 17, 0, 0, DateTimeKind.Utc) },
+    new DailyReport { DailyReportId = 3, ReportDate = new DateTime(2026, 12, 3), TotalOrders = 1, TotalRevenue = 142000m, BestSellerName = "Nước suối Aquafina 500ml", BestSellerQuantity = 6, CreatedAt = new DateTime(2026, 12, 3, 17, 0, 0, DateTimeKind.Utc) },
+    new DailyReport { DailyReportId = 4, ReportDate = new DateTime(2026, 12, 4), TotalOrders = 3, TotalRevenue = 320000m, BestSellerName = "Coca-Cola Lon 330ml", BestSellerQuantity = 12, CreatedAt = new DateTime(2026, 12, 4, 17, 0, 0, DateTimeKind.Utc) },
+    new DailyReport { DailyReportId = 5, ReportDate = new DateTime(2026, 12, 5), TotalOrders = 2, TotalRevenue = 245000m, BestSellerName = "Sữa tươi Vinamilk 100% Có Đường 1L", BestSellerQuantity = 4, CreatedAt = new DateTime(2026, 12, 5, 17, 0, 0, DateTimeKind.Utc) },
+    new DailyReport { DailyReportId = 6, ReportDate = new DateTime(2026, 12, 6), TotalOrders = 1, TotalRevenue = 98000m, BestSellerName = "Bánh Oreo Vani", BestSellerQuantity = 5, CreatedAt = new DateTime(2026, 12, 6, 17, 0, 0, DateTimeKind.Utc) },
+    new DailyReport { DailyReportId = 7, ReportDate = new DateTime(2026, 12, 7), TotalOrders = 2, TotalRevenue = 276000m, BestSellerName = "Dầu ăn Neptune Light 1L", BestSellerQuantity = 3, CreatedAt = new DateTime(2026, 12, 7, 17, 0, 0, DateTimeKind.Utc) },
+    new DailyReport { DailyReportId = 8, ReportDate = new DateTime(2026, 12, 8), TotalOrders = 4, TotalRevenue = 415000m, BestSellerName = "Mì gói Hảo Hảo Tôm Chua Cay", BestSellerQuantity = 15, CreatedAt = new DateTime(2026, 12, 8, 17, 0, 0, DateTimeKind.Utc) },
+    new DailyReport { DailyReportId = 9, ReportDate = new DateTime(2026, 12, 9), TotalOrders = 1, TotalRevenue = 135000m, BestSellerName = "Nước mắm Nam Ngư 750ml", BestSellerQuantity = 2, CreatedAt = new DateTime(2026, 12, 9, 17, 0, 0, DateTimeKind.Utc) },
+    new DailyReport { DailyReportId = 10, ReportDate = new DateTime(2026, 12, 10), TotalOrders = 2, TotalRevenue = 198000m, BestSellerName = "Trà xanh Không Độ 455ml", BestSellerQuantity = 8, CreatedAt = new DateTime(2026, 12, 10, 17, 0, 0, DateTimeKind.Utc) },
+    new DailyReport { DailyReportId = 11, ReportDate = new DateTime(2026, 12, 11), TotalOrders = 3, TotalRevenue = 362000m, BestSellerName = "Sữa tươi Vinamilk 100% Có Đường 1L", BestSellerQuantity = 6, CreatedAt = new DateTime(2026, 12, 11, 17, 0, 0, DateTimeKind.Utc) },
+    new DailyReport { DailyReportId = 12, ReportDate = new DateTime(2026, 12, 12), TotalOrders = 2, TotalRevenue = 224000m, BestSellerName = "Coca-Cola Lon 330ml", BestSellerQuantity = 10, CreatedAt = new DateTime(2026, 12, 12, 17, 0, 0, DateTimeKind.Utc) },
+    new DailyReport { DailyReportId = 13, ReportDate = new DateTime(2026, 12, 13), TotalOrders = 1, TotalRevenue = 112000m, BestSellerName = "Nước suối Aquafina 500ml", BestSellerQuantity = 8, CreatedAt = new DateTime(2026, 12, 13, 17, 0, 0, DateTimeKind.Utc) },
+    new DailyReport { DailyReportId = 14, ReportDate = new DateTime(2026, 12, 14), TotalOrders = 3, TotalRevenue = 289000m, BestSellerName = "Cà phê lon Highlands", BestSellerQuantity = 9, CreatedAt = new DateTime(2026, 12, 14, 17, 0, 0, DateTimeKind.Utc) },
+    new DailyReport { DailyReportId = 15, ReportDate = new DateTime(2026, 12, 15), TotalOrders = 2, TotalRevenue = 258000m, BestSellerName = "Sữa tươi Vinamilk 100% Có Đường 1L", BestSellerQuantity = 5, CreatedAt = new DateTime(2026, 12, 15, 17, 0, 0, DateTimeKind.Utc) }
+);
         }
     }
 }

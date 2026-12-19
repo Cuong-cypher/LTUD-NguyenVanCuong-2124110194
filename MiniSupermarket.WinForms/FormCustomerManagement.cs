@@ -11,7 +11,6 @@ namespace MiniSupermarket.WinForms
 {
     public partial class FormCustomerManagement : Form
     {
-        // Đảm bảo số Port 7088 khớp với Web API của bạn
         private HttpClient GetAuthenticatedClient()
         {
             var client = new HttpClient
@@ -19,7 +18,6 @@ namespace MiniSupermarket.WinForms
                 BaseAddress = new Uri("https://localhost:7088/api/")
             };
 
-            // Đính kèm Token vào Header theo chuẩn Bearer Authentication
             if (!string.IsNullOrEmpty(SessionManager.JwtToken))
             {
                 client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", SessionManager.JwtToken);
@@ -30,19 +28,103 @@ namespace MiniSupermarket.WinForms
         public FormCustomerManagement()
         {
             InitializeComponent();
+            ApplyThemeStyling();
+            txtKeyword.KeyDown += (s, e) =>
+            {
+                if (e.KeyCode == Keys.Enter)
+                {
+                    e.SuppressKeyPress = true;
+                    btnSearch_Click(s!, EventArgs.Empty);
+                }
+            };
         }
 
-        // 1. Khi Form mở lên: Tải dữ liệu và chọn mặc định hạng "Chuẩn"
+        private void ApplyThemeStyling()
+        {
+            pnlSearchCard.Paint += Card_Paint;
+            pnlFormCard.Paint += Card_Paint;
+            pnlTableCard.Paint += Card_Paint;
+
+            dgvCustomers.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(15, 118, 110);
+            dgvCustomers.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgvCustomers.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            dgvCustomers.ColumnHeadersDefaultCellStyle.Padding = new Padding(8, 0, 0, 0);
+
+            dgvCustomers.DefaultCellStyle.BackColor = Color.White;
+            dgvCustomers.DefaultCellStyle.ForeColor = Color.FromArgb(15, 23, 42);
+            dgvCustomers.DefaultCellStyle.Font = new Font("Segoe UI", 9.5F);
+            dgvCustomers.DefaultCellStyle.SelectionBackColor = Color.FromArgb(204, 251, 241);
+            dgvCustomers.DefaultCellStyle.SelectionForeColor = Color.FromArgb(15, 23, 42);
+            dgvCustomers.DefaultCellStyle.Padding = new Padding(8, 0, 0, 0);
+
+            dgvCustomers.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 250, 252);
+        }
+
+        private static void Card_Paint(object? sender, PaintEventArgs e)
+        {
+            if (sender is not Panel panel) return;
+            using var pen = new Pen(Color.FromArgb(226, 232, 240), 1);
+            e.Graphics.DrawRectangle(pen, 0, 0, panel.Width - 1, panel.Height - 1);
+        }
+
+        private void FormatGridColumns()
+        {
+            if (dgvCustomers.Columns["CustomerId"] != null)
+            {
+                dgvCustomers.Columns["CustomerId"].HeaderText = "Mã KH";
+                dgvCustomers.Columns["CustomerId"].FillWeight = 10;
+            }
+            if (dgvCustomers.Columns["CustomerName"] != null)
+            {
+                dgvCustomers.Columns["CustomerName"].HeaderText = "Tên khách hàng";
+                dgvCustomers.Columns["CustomerName"].FillWeight = 24;
+            }
+            if (dgvCustomers.Columns["PhoneNumber"] != null)
+            {
+                dgvCustomers.Columns["PhoneNumber"].HeaderText = "Số điện thoại";
+                dgvCustomers.Columns["PhoneNumber"].FillWeight = 16;
+            }
+            if (dgvCustomers.Columns["Address"] != null)
+            {
+                dgvCustomers.Columns["Address"].HeaderText = "Địa chỉ";
+                dgvCustomers.Columns["Address"].FillWeight = 26;
+            }
+            if (dgvCustomers.Columns["RewardPoints"] != null)
+            {
+                dgvCustomers.Columns["RewardPoints"].HeaderText = "Điểm";
+                dgvCustomers.Columns["RewardPoints"].FillWeight = 10;
+            }
+            if (dgvCustomers.Columns["MembershipRank"] != null)
+            {
+                dgvCustomers.Columns["MembershipRank"].HeaderText = "Hạng TV";
+                dgvCustomers.Columns["MembershipRank"].FillWeight = 14;
+            }
+        }
+
+        // 1. Khi Form mở lên: Phân quyền, chọn mặc định hạng "Chuẩn" và tải dữ liệu
         private async void FormCustomerManagement_Load(object sender, EventArgs e)
         {
-            // Phân quyền giao diện: Chỉ Admin mới được phép thao tác nút Xóa khách hàng
-            if (SessionManager.CurrentRole != "Admin")
+            bool isAdmin = string.Equals(SessionManager.CurrentRole, "Admin", StringComparison.OrdinalIgnoreCase);
+            if (!isAdmin)
             {
                 btnDelete.Enabled = false;
+                btnDelete.BackColor = Color.FromArgb(148, 163, 184);
                 btnDelete.Text = "Xóa";
+
+                lblRoleInfo.Text = "Xóa: Chỉ Admin";
+                lblRoleInfo.BackColor = Color.FromArgb(254, 243, 199);
+                lblRoleInfo.ForeColor = Color.FromArgb(180, 83, 9);
+            }
+            else
+            {
+                lblRoleInfo.Text = "Quyền: Admin";
+                lblRoleInfo.BackColor = Color.FromArgb(204, 251, 241);
+                lblRoleInfo.ForeColor = Color.FromArgb(15, 118, 110);
             }
 
-            // Hiển thị thông tin vai trò đang đăng nhập trên tiêu đề Form
+            if (cboMembershipRank.Items.Count > 0)
+                cboMembershipRank.SelectedIndex = 0;
+
             this.Text = $"Quản lý Khách hàng - Quyền hiện tại: {SessionManager.CurrentRole}";
 
             await LoadCustomersAsync();
@@ -54,9 +136,11 @@ namespace MiniSupermarket.WinForms
             try
             {
                 using var client = GetAuthenticatedClient();
-                var customers = await client.GetFromJsonAsync<List<CustomerDto>>("customers");
+                var customers = await client.GetFromJsonAsync<List<CustomerDto>>("customers") ?? new List<CustomerDto>();
                 dgvCustomers.DataSource = null;
                 dgvCustomers.DataSource = customers;
+                FormatGridColumns();
+                lblCount.Text = $"Tổng cộng: {customers.Count} khách hàng";
             }
             catch (Exception ex)
             {
@@ -67,6 +151,7 @@ namespace MiniSupermarket.WinForms
         // Nút Tải lại
         private async void btnLoad_Click(object sender, EventArgs e)
         {
+            txtKeyword.Text = string.Empty;
             await LoadCustomersAsync();
             ClearInputs();
         }
@@ -88,7 +173,6 @@ namespace MiniSupermarket.WinForms
             }
         }
 
-        // Kiểm tra dữ liệu nhập đơn giản và trả về thông báo ngắn gọn
         private bool ValidateCustomerInput(string name, string phone, string pointsText, out int points)
         {
             points = 0;
@@ -120,7 +204,6 @@ namespace MiniSupermarket.WinForms
             return true;
         }
 
-        // Đổi lỗi từ Server thành câu ngắn gọn, dễ đọc
         private static string FormatSimpleError(string errorDetail)
         {
             if (string.IsNullOrWhiteSpace(errorDetail))
@@ -280,10 +363,12 @@ namespace MiniSupermarket.WinForms
             {
                 using var client = GetAuthenticatedClient();
                 string encodedKeyword = Uri.EscapeDataString(keyword);
-                var result = await client.GetFromJsonAsync<List<CustomerDto>>($"customers/search?keyword={encodedKeyword}");
+                var result = await client.GetFromJsonAsync<List<CustomerDto>>($"customers/search?keyword={encodedKeyword}") ?? new List<CustomerDto>();
 
                 dgvCustomers.DataSource = null;
                 dgvCustomers.DataSource = result;
+                FormatGridColumns();
+                lblCount.Text = $"Tìm thấy: {result.Count} khách hàng";
             }
             catch (Exception ex)
             {
@@ -293,10 +378,9 @@ namespace MiniSupermarket.WinForms
 
         private void btnBack_Click(object sender, EventArgs e)
         {
-            this.Close(); // Kết hợp với Cách 1 ở trên, lệnh này sẽ đóng form con và tự mở lại FormMain
+            this.Close();
         }
 
-        // Xóa trắng ô nhập liệu
         private void ClearInputs()
         {
             txtCustomerId.Text = "";
@@ -304,7 +388,8 @@ namespace MiniSupermarket.WinForms
             txtPhoneNumber.Text = "";
             txtAddress.Text = "";
             txtRewardPoints.Text = "0";
-            cboMembershipRank.SelectedIndex = 0;
+            if (cboMembershipRank.Items.Count > 0)
+                cboMembershipRank.SelectedIndex = 0;
         }
     }
 

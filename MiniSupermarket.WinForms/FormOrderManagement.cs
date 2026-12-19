@@ -18,6 +18,8 @@ namespace MiniSupermarket.WinForms
         public FormOrderManagement()
         {
             InitializeComponent();
+            ApplyThemeStyling();
+
             var handler = new HttpClientHandler
             {
                 ServerCertificateCustomValidationCallback = (message, cert, chain, errors) => true
@@ -29,6 +31,46 @@ namespace MiniSupermarket.WinForms
                 _httpClient.DefaultRequestHeaders.Authorization =
                     new AuthenticationHeaderValue("Bearer", SessionManager.JwtToken);
             }
+        }
+
+        private void ApplyThemeStyling()
+        {
+            // Viền mảnh cho tất cả card trắng
+            pnlPosInputCard.Paint += Card_Paint;
+            pnlCartCard.Paint += Card_Paint;
+            grpCheckout.Paint += Card_Paint;
+            pnlFilterCard.Paint += Card_Paint;
+            pnlOrdersCard.Paint += Card_Paint;
+            pnlDetailCard.Paint += Card_Paint;
+
+            // Đồng bộ style DataGridView cho cả 3 bảng
+            StyleDataGridView(dgvCart);
+            StyleDataGridView(dgvOrders);
+            StyleDataGridView(dgvOrderDetails);
+        }
+
+        private static void Card_Paint(object? sender, PaintEventArgs e)
+        {
+            if (sender is not Panel panel) return;
+            using var pen = new Pen(Color.FromArgb(226, 232, 240), 1);
+            e.Graphics.DrawRectangle(pen, 0, 0, panel.Width - 1, panel.Height - 1);
+        }
+
+        private static void StyleDataGridView(DataGridView dgv)
+        {
+            dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(15, 118, 110);
+            dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgv.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            dgv.ColumnHeadersDefaultCellStyle.Padding = new Padding(8, 0, 0, 0);
+
+            dgv.DefaultCellStyle.BackColor = Color.White;
+            dgv.DefaultCellStyle.ForeColor = Color.FromArgb(15, 23, 42);
+            dgv.DefaultCellStyle.Font = new Font("Segoe UI", 9.5F);
+            dgv.DefaultCellStyle.SelectionBackColor = Color.FromArgb(204, 251, 241);
+            dgv.DefaultCellStyle.SelectionForeColor = Color.FromArgb(15, 23, 42);
+            dgv.DefaultCellStyle.Padding = new Padding(8, 0, 0, 0);
+
+            dgv.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 250, 252);
         }
 
         private async void FormOrderManagement_Load(object? sender, EventArgs e)
@@ -198,7 +240,7 @@ namespace MiniSupermarket.WinForms
             int totalItems = _cart.Sum(c => c.Quantity);
             decimal finalAmount = _cart.Sum(c => c.LineTotal);
             lblTotalItems.Text = $"Tổng số lượng: {totalItems}";
-            lblFinalAmount.Text = $"Tổng tiền: {finalAmount:N0} đ";
+            lblFinalAmount.Text = $"{finalAmount:N0} đ";
         }
 
         private void btnRemoveItem_Click(object? sender, EventArgs e)
@@ -329,7 +371,7 @@ namespace MiniSupermarket.WinForms
             var order = await FetchOrderDetailAsync(orderId);
             if (order == null) return;
 
-            lblDetailHeader.Text = $"Chi tiết hóa đơn {order.OrderCode} - Khách: {order.CustomerName} - Thu ngân: {order.CashierUsername}";
+            lblDetailHeader.Text = $"Chi tiết hóa đơn {order.OrderCode}  •  Khách: {order.CustomerName}  •  Thu ngân: {order.CashierUsername}";
             dgvOrderDetails.DataSource = order.Details.Select(d => new
             {
                 d.Barcode,

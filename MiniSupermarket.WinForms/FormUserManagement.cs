@@ -16,6 +16,17 @@ namespace MiniSupermarket.WinForms
         public FormUserManagement()
         {
             InitializeComponent();
+            ApplyThemeStyling();
+
+            txtSearch.KeyDown += (s, e) =>
+            {
+                if (e.KeyCode == Keys.Enter)
+                {
+                    e.SuppressKeyPress = true;
+                    btnSearch_Click(s!, EventArgs.Empty);
+                }
+            };
+
             var handler = new HttpClientHandler
             {
                 ServerCertificateCustomValidationCallback = (message, cert, chain, errors) => true
@@ -27,6 +38,34 @@ namespace MiniSupermarket.WinForms
                 _httpClient.DefaultRequestHeaders.Authorization =
                     new AuthenticationHeaderValue("Bearer", SessionManager.JwtToken);
             }
+        }
+
+        private void ApplyThemeStyling()
+        {
+            pnlSearchCard.Paint += Card_Paint;
+            pnlTableCard.Paint += Card_Paint;
+            grpDetail.Paint += Card_Paint;
+
+            dgvUsers.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(15, 118, 110);
+            dgvUsers.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgvUsers.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            dgvUsers.ColumnHeadersDefaultCellStyle.Padding = new Padding(8, 0, 0, 0);
+
+            dgvUsers.DefaultCellStyle.BackColor = Color.White;
+            dgvUsers.DefaultCellStyle.ForeColor = Color.FromArgb(15, 23, 42);
+            dgvUsers.DefaultCellStyle.Font = new Font("Segoe UI", 9.5F);
+            dgvUsers.DefaultCellStyle.SelectionBackColor = Color.FromArgb(204, 251, 241);
+            dgvUsers.DefaultCellStyle.SelectionForeColor = Color.FromArgb(15, 23, 42);
+            dgvUsers.DefaultCellStyle.Padding = new Padding(8, 0, 0, 0);
+
+            dgvUsers.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 250, 252);
+        }
+
+        private static void Card_Paint(object? sender, PaintEventArgs e)
+        {
+            if (sender is not Panel panel) return;
+            using var pen = new Pen(Color.FromArgb(226, 232, 240), 1);
+            e.Graphics.DrawRectangle(pen, 0, 0, panel.Width - 1, panel.Height - 1);
         }
 
         private async void FormUserManagement_Load(object sender, EventArgs e)

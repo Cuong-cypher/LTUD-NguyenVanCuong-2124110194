@@ -69,6 +69,12 @@ namespace MiniSupermarket.WinForms
             ApplyRolePermissions();
             await LoadCategoriesAsync();
             await LoadProductsAsync();
+            bool isAdmin = SessionManager.CurrentRole == "Admin";
+            bool isCashier = SessionManager.CurrentRole == "Cashier";
+
+            btnAdd.Enabled = !isCashier;     // Cashier không được thêm
+            btnUpdate.Enabled = !isCashier;  // Cashier không được sửa
+            btnDelete.Enabled = isAdmin;     // Chỉ Admin mới được xóa
         }
 
         private void ApplyRolePermissions()

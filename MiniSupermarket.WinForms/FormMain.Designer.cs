@@ -19,6 +19,8 @@
             btnForm1 = new Button();
             btnForm2 = new Button();
             btnForm3 = new Button();
+            btnForm4 = new Button();
+            btnForm5 = new Button();
             btnLogout = new Button();
             SuspendLayout();
             // 
@@ -81,6 +83,38 @@
             btnForm3.UseVisualStyleBackColor = false;
             btnForm3.Click += btnForm3_Click;
             // 
+            // btnForm4
+            // 
+            btnForm4.BackColor = Color.FromArgb(0, 128, 128);
+            btnForm4.Cursor = Cursors.Hand;
+            btnForm4.FlatAppearance.BorderSize = 0;
+            btnForm4.FlatStyle = FlatStyle.Flat;
+            btnForm4.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnForm4.ForeColor = Color.White;
+            btnForm4.Location = new Point(40, 255);
+            btnForm4.Name = "btnForm4";
+            btnForm4.Size = new Size(280, 45);
+            btnForm4.TabIndex = 4;
+            btnForm4.Text = "Bán hàng & Hóa đơn";
+            btnForm4.UseVisualStyleBackColor = false;
+            btnForm4.Click += btnForm4_Click;
+            // 
+            // btnForm5
+            // 
+            btnForm5.BackColor = Color.FromArgb(0, 128, 128);
+            btnForm5.Cursor = Cursors.Hand;
+            btnForm5.FlatAppearance.BorderSize = 0;
+            btnForm5.FlatStyle = FlatStyle.Flat;
+            btnForm5.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnForm5.ForeColor = Color.White;
+            btnForm5.Location = new Point(40, 315);
+            btnForm5.Name = "btnForm5";
+            btnForm5.Size = new Size(280, 45);
+            btnForm5.TabIndex = 5;
+            btnForm5.Text = "Quản lý tài khoản";
+            btnForm5.UseVisualStyleBackColor = false;
+            btnForm5.Click += btnForm5_Click;
+            // 
             // btnLogout
             // 
             btnLogout.BackColor = Color.FromArgb(200, 50, 50);
@@ -89,10 +123,10 @@
             btnLogout.FlatStyle = FlatStyle.Flat;
             btnLogout.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             btnLogout.ForeColor = Color.White;
-            btnLogout.Location = new Point(40, 255);
+            btnLogout.Location = new Point(40, 375);
             btnLogout.Name = "btnLogout";
             btnLogout.Size = new Size(280, 45);
-            btnLogout.TabIndex = 4;
+            btnLogout.TabIndex = 6;
             btnLogout.Text = "Đăng xuất";
             btnLogout.UseVisualStyleBackColor = false;
             btnLogout.Click += btnLogout_Click;
@@ -100,8 +134,10 @@
             // FormMain
             // 
             BackColor = Color.White;
-            ClientSize = new Size(360, 330);
+            ClientSize = new Size(360, 450);
             Controls.Add(btnLogout);
+            Controls.Add(btnForm5);
+            Controls.Add(btnForm4);
             Controls.Add(btnForm3);
             Controls.Add(btnForm2);
             Controls.Add(btnForm1);
@@ -118,6 +154,8 @@
         private System.Windows.Forms.Button btnForm1;
         private System.Windows.Forms.Button btnForm2;
         private System.Windows.Forms.Button btnForm3;
+        private System.Windows.Forms.Button btnForm4;
+        private System.Windows.Forms.Button btnForm5;
         private System.Windows.Forms.Button btnLogout;
     }
 }

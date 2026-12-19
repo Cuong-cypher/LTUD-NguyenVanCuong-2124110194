@@ -7,7 +7,10 @@ namespace MiniSupermarket.WinForms
     {
 
         // Khởi tạo HttpClient trỏ đến địa chỉ của Web API Backend (Kiểm tra lại Port)
-        private static readonly HttpClient _client = new HttpClient
+        private static readonly HttpClient _client = new HttpClient(new HttpClientHandler
+        {
+            ServerCertificateCustomValidationCallback = (message, cert, chain, errors) => true
+        })
         {
             BaseAddress = new Uri("https://localhost:7088/api/")
         };
@@ -43,9 +46,12 @@ namespace MiniSupermarket.WinForms
                     var jsonString = await response.Content.ReadAsStringAsync();
                     using var doc = JsonDocument.Parse(jsonString);
 
-                    // Trích xuất Token và Role lưu vào lớp tĩnh SessionManager dùng chung toàn ứng dụng
+                    // Trích xuất Token, Username và Role lưu vào lớp tĩnh SessionManager dùng chung toàn ứng dụng
                     SessionManager.JwtToken = doc.RootElement.GetProperty("token").GetString() ?? string.Empty;
                     SessionManager.CurrentRole = doc.RootElement.GetProperty("role").GetString() ?? string.Empty;
+                    SessionManager.CurrentUsername = doc.RootElement.TryGetProperty("username", out var uname)
+                        ? (uname.GetString() ?? username)
+                        : username;
 
                     MessageBox.Show($"Đăng nhập thành công với quyền: {SessionManager.CurrentRole}", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
 

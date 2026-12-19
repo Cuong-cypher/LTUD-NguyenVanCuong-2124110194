@@ -10,6 +10,8 @@ namespace MiniSupermarket.WinForms
         // Lưu trữ JWT Token nhận từ Server sau khi đăng nhập thành công
         public static string JwtToken { get; set; } = string.Empty;
 
+        public static string CurrentUsername { get; set; } = string.Empty;
+
         public static string CurrentRole { get; set; } = string.Empty;
     }
 

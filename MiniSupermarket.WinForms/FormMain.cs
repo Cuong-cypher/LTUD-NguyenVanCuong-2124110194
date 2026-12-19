@@ -5,6 +5,12 @@
         public FormMain()
         {
             InitializeComponent();
+            bool isAdmin = string.Equals(SessionManager.CurrentRole, "Admin", StringComparison.OrdinalIgnoreCase);
+            btnForm5.Enabled = isAdmin;
+            if (!isAdmin)
+            {
+                btnForm5.BackColor = Color.DimGray;
+            }
         }
 
         // Bấm nút 1 -> Mở Form Nhóm hàng
@@ -28,10 +34,25 @@
             f3.ShowDialog();
         }
 
+        // Bấm nút 4 -> Mở Form Bán hàng & Hóa đơn
+        private void btnForm4_Click(object sender, EventArgs e)
+        {
+            using var f4 = new FormOrderManagement();
+            f4.ShowDialog();
+        }
+
+        // Bấm nút 5 -> Mở Form Quản lý tài khoản (chỉ Admin)
+        private void btnForm5_Click(object sender, EventArgs e)
+        {
+            using var f5 = new FormUserManagement();
+            f5.ShowDialog();
+        }
+
         // Bấm nút Đăng xuất -> Xóa phiên đăng nhập và quay về FormLogin
         private void btnLogout_Click(object? sender, EventArgs e)
         {
             SessionManager.JwtToken = string.Empty;
+            SessionManager.CurrentUsername = string.Empty;
             SessionManager.CurrentRole = string.Empty;
 
             FormLogin loginForm = new FormLogin();

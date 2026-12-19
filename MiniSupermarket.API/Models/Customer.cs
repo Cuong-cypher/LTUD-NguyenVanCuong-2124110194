@@ -23,14 +23,13 @@ namespace MiniSupermarket.API.Models
         [StringLength(200, ErrorMessage = "Địa chỉ không vượt quá 200 ký tự")]
         public string? Address { get; set; } // Có thể để trống (NULL)
 
-        [DatabaseGenerated(DatabaseGeneratedOption.Computed)] // Hoặc giữ mặc định 0 qua Fluent API / SQL Server DEFAULT 0
         public int RewardPoints { get; set; } = 0;
 
         [StringLength(50, ErrorMessage = "Hạng thành viên không vượt quá 50 ký tự")]
         public string MembershipRank { get; set; } = "Chuẩn";
 
-        // Quan hệ 1 - N (nếu bảng hóa đơn/đơn hàng có tham chiếu tới Customer)
-        // [JsonIgnore]
-        // public virtual ICollection<Order>? Orders { get; set; }
+        // Quan hệ 1 - N: Một khách hàng có nhiều hóa đơn
+        [JsonIgnore]
+        public virtual ICollection<Order>? Orders { get; set; }
     }
 }

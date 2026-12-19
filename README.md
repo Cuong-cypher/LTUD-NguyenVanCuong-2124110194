@@ -56,7 +56,7 @@ Sau khi đăng nhập thành công tại `FormLogin`, hệ thống mở giao di�
 | **Màn hình mở mặc định** | `FormCategoryManagement` | `FormOrderManagement` (POS) | `FormProductManagement` |
 | **Bán hàng POS & Hóa đơn (`btnPOS`)** | ✅ Hiển thị | ✅ Hiển thị | ❌ Ẩn |
 | **Nhóm hàng (`btnCategory`)** | ✅ Hiển thị | ❌ Ẩn | ✅ Hiển thị |
-| **Sản phẩm (`btnProduct`)** | ✅ Hiển thị | ❌ Ẩn | ✅ Hiển thị |
+| **Sản phẩm (`btnProduct`)** | ✅ Hiển thị | 🔒 Chỉ xem (Read-only) | ✅ Hiển thị |
 | **Khách hàng (`btnCustomer`)** | ✅ Hiển thị | ✅ Hiển thị | ❌ Ẩn |
 | **Báo cáo nhanh (`btnReports` - `FormQuickReport`)** | ✅ Hiển thị | ❌ Ẩn & chặn Action | ❌ Ẩn & chặn Action |
 | **Quản lý người dùng (`btnUserManage`)** | ✅ Hiển thị | ❌ Ẩn | ❌ Ẩn |

@@ -184,22 +184,25 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 1,
+                            Address = "25 Đường Hai Bà Trưng, Phường Sài Gòn, TP. Hồ Chí Minh",
                             CustomerName = "Nguyễn Văn A",
-                            MembershipRank = "Vàng",
+                            MembershipRank = "Bạc",
                             PhoneNumber = "0901122334",
                             RewardPoints = 150
                         },
                         new
                         {
                             CustomerId = 2,
+                            Address = "68 Đường Pasteur, Phường Sài Gòn, TP. Hồ Chí Minh",
                             CustomerName = "Trần Thị B",
-                            MembershipRank = "Bạc",
+                            MembershipRank = "Chuẩn",
                             PhoneNumber = "0918877665",
                             RewardPoints = 50
                         },
                         new
                         {
                             CustomerId = 3,
+                            Address = "90 Đường Cách Mạng Tháng Tám, Phường Xuân Hòa, TP. Hồ Chí Minh",
                             CustomerName = "Lê Văn C",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0983344556",
@@ -208,6 +211,7 @@ namespace MiniSupermarket.API.Migrations
                         new
                         {
                             CustomerId = 4,
+                            Address = "Mua trực tiếp tại cửa hàng",
                             CustomerName = "Khách lẻ",
                             MembershipRank = "Chuẩn",
                             PhoneNumber = "0000000000",
@@ -347,6 +351,7 @@ namespace MiniSupermarket.API.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("TotalRevenue")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("DailyReportId");
@@ -519,10 +524,14 @@ namespace MiniSupermarket.API.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("varchar(50)");
 
+                    b.Property<DateTime>("CreatedDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<int>("CustomerId")
                         .HasColumnType("int");
 
                     b.Property<decimal>("FinalAmount")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("OrderCode")
@@ -530,8 +539,8 @@ namespace MiniSupermarket.API.Migrations
                         .HasMaxLength(30)
                         .HasColumnType("varchar(30)");
 
-                    b.Property<DateTime>("OrderDate")
-                        .HasColumnType("datetime2");
+                    b.Property<int>("RewardPoints")
+                        .HasColumnType("int");
 
                     b.Property<int>("TotalItems")
                         .HasColumnType("int");
@@ -550,160 +559,176 @@ namespace MiniSupermarket.API.Migrations
                         {
                             OrderId = 1,
                             CashierUsername = "cashier",
+                            CreatedDate = new DateTime(2026, 12, 1, 9, 15, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 1,
                             FinalAmount = 213000m,
                             OrderCode = "HD20261201-001",
-                            OrderDate = new DateTime(2026, 12, 1, 9, 15, 0, 0, DateTimeKind.Unspecified),
+                            RewardPoints = 21,
                             TotalItems = 3
                         },
                         new
                         {
                             OrderId = 2,
                             CashierUsername = "cashier",
+                            CreatedDate = new DateTime(2026, 12, 2, 10, 20, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 2,
                             FinalAmount = 70000m,
                             OrderCode = "HD20261202-001",
-                            OrderDate = new DateTime(2026, 12, 2, 10, 20, 0, 0, DateTimeKind.Unspecified),
+                            RewardPoints = 7,
                             TotalItems = 15
                         },
                         new
                         {
                             OrderId = 3,
                             CashierUsername = "cashier01",
+                            CreatedDate = new DateTime(2026, 12, 3, 14, 5, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 4,
                             FinalAmount = 44000m,
                             OrderCode = "HD20261203-001",
-                            OrderDate = new DateTime(2026, 12, 3, 14, 5, 0, 0, DateTimeKind.Unspecified),
+                            RewardPoints = 4,
                             TotalItems = 4
                         },
                         new
                         {
                             OrderId = 4,
                             CashierUsername = "cashier02",
+                            CreatedDate = new DateTime(2026, 12, 4, 16, 40, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 3,
                             FinalAmount = 143000m,
                             OrderCode = "HD20261204-001",
-                            OrderDate = new DateTime(2026, 12, 4, 16, 40, 0, 0, DateTimeKind.Unspecified),
+                            RewardPoints = 14,
                             TotalItems = 2
                         },
                         new
                         {
                             OrderId = 5,
                             CashierUsername = "cashier",
+                            CreatedDate = new DateTime(2026, 12, 5, 8, 50, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 4,
                             FinalAmount = 33000m,
                             OrderCode = "HD20261205-001",
-                            OrderDate = new DateTime(2026, 12, 5, 8, 50, 0, 0, DateTimeKind.Unspecified),
+                            RewardPoints = 3,
                             TotalItems = 3
                         },
                         new
                         {
                             OrderId = 6,
                             CashierUsername = "cashier01",
+                            CreatedDate = new DateTime(2026, 12, 6, 11, 10, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 1,
                             FinalAmount = 84000m,
                             OrderCode = "HD20261206-001",
-                            OrderDate = new DateTime(2026, 12, 6, 11, 10, 0, 0, DateTimeKind.Unspecified),
+                            RewardPoints = 8,
                             TotalItems = 2
                         },
                         new
                         {
                             OrderId = 7,
                             CashierUsername = "cashier02",
+                            CreatedDate = new DateTime(2026, 12, 7, 15, 30, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 2,
                             FinalAmount = 76000m,
                             OrderCode = "HD20261207-001",
-                            OrderDate = new DateTime(2026, 12, 7, 15, 30, 0, 0, DateTimeKind.Unspecified),
+                            RewardPoints = 7,
                             TotalItems = 3
                         },
                         new
                         {
                             OrderId = 8,
                             CashierUsername = "cashier",
+                            CreatedDate = new DateTime(2026, 12, 8, 17, 25, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 4,
                             FinalAmount = 58000m,
                             OrderCode = "HD20261208-001",
-                            OrderDate = new DateTime(2026, 12, 8, 17, 25, 0, 0, DateTimeKind.Unspecified),
+                            RewardPoints = 5,
                             TotalItems = 8
                         },
                         new
                         {
                             OrderId = 9,
                             CashierUsername = "admin",
+                            CreatedDate = new DateTime(2026, 12, 9, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 3,
                             FinalAmount = 36000m,
                             OrderCode = "HD20261209-001",
-                            OrderDate = new DateTime(2026, 12, 9, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            RewardPoints = 3,
                             TotalItems = 2
                         },
                         new
                         {
                             OrderId = 10,
                             CashierUsername = "cashier",
+                            CreatedDate = new DateTime(2026, 12, 10, 18, 15, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 1,
                             FinalAmount = 330000m,
                             OrderCode = "HD20261210-001",
-                            OrderDate = new DateTime(2026, 12, 10, 18, 15, 0, 0, DateTimeKind.Unspecified),
+                            RewardPoints = 33,
                             TotalItems = 2
                         },
                         new
                         {
                             OrderId = 11,
                             CashierUsername = "cashier03",
+                            CreatedDate = new DateTime(2026, 12, 11, 10, 45, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 4,
                             FinalAmount = 20000m,
                             OrderCode = "HD20261211-001",
-                            OrderDate = new DateTime(2026, 12, 11, 10, 45, 0, 0, DateTimeKind.Unspecified),
+                            RewardPoints = 2,
                             TotalItems = 4
                         },
                         new
                         {
                             OrderId = 12,
                             CashierUsername = "cashier01",
+                            CreatedDate = new DateTime(2026, 12, 12, 13, 20, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 2,
                             FinalAmount = 27000m,
                             OrderCode = "HD20261212-001",
-                            OrderDate = new DateTime(2026, 12, 12, 13, 20, 0, 0, DateTimeKind.Unspecified),
+                            RewardPoints = 2,
                             TotalItems = 6
                         },
                         new
                         {
                             OrderId = 13,
                             CashierUsername = "cashier02",
+                            CreatedDate = new DateTime(2026, 12, 13, 19, 5, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 4,
                             FinalAmount = 30000m,
                             OrderCode = "HD20261213-001",
-                            OrderDate = new DateTime(2026, 12, 13, 19, 5, 0, 0, DateTimeKind.Unspecified),
+                            RewardPoints = 3,
                             TotalItems = 3
                         },
                         new
                         {
                             OrderId = 14,
                             CashierUsername = "cashier03",
+                            CreatedDate = new DateTime(2026, 12, 14, 15, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 3,
                             FinalAmount = 56000m,
                             OrderCode = "HD20261214-001",
-                            OrderDate = new DateTime(2026, 12, 14, 15, 0, 0, 0, DateTimeKind.Unspecified),
+                            RewardPoints = 5,
                             TotalItems = 2
                         },
                         new
                         {
                             OrderId = 15,
                             CashierUsername = "cashier",
+                            CreatedDate = new DateTime(2026, 12, 15, 20, 10, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 4,
                             FinalAmount = 115000m,
                             OrderCode = "HD20261215-001",
-                            OrderDate = new DateTime(2026, 12, 15, 20, 10, 0, 0, DateTimeKind.Unspecified),
+                            RewardPoints = 11,
                             TotalItems = 1
                         },
                         new
                         {
                             OrderId = 16,
                             CashierUsername = "cashier08",
+                            CreatedDate = new DateTime(2026, 12, 16, 18, 30, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 10,
                             FinalAmount = 72000m,
                             OrderCode = "HD20261216-001",
-                            OrderDate = new DateTime(2026, 12, 16, 18, 30, 0, 0, DateTimeKind.Unspecified),
+                            RewardPoints = 7,
                             TotalItems = 2
                         });
                 });
@@ -717,6 +742,7 @@ namespace MiniSupermarket.API.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("OrderDetailId"));
 
                     b.Property<decimal>("LineTotal")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("OrderId")
@@ -729,6 +755,7 @@ namespace MiniSupermarket.API.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("UnitPrice")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("OrderDetailId");
@@ -957,6 +984,7 @@ namespace MiniSupermarket.API.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("ProductName")

@@ -69,18 +69,30 @@ namespace MiniSupermarket.WinForms
             ApplyRolePermissions();
             await LoadCategoriesAsync();
             await LoadProductsAsync();
-            bool isAdmin = SessionManager.CurrentRole == "Admin";
-            bool isCashier = SessionManager.CurrentRole == "Cashier";
-
-            btnAdd.Enabled = !isCashier;     // Cashier không được thêm
-            btnUpdate.Enabled = !isCashier;  // Cashier không được sửa
-            btnDelete.Enabled = isAdmin;     // Chỉ Admin mới được xóa
         }
 
         private void ApplyRolePermissions()
         {
             bool isAdmin = string.Equals(SessionManager.CurrentRole, "Admin", StringComparison.OrdinalIgnoreCase);
-            if (!isAdmin)
+            bool isCashier = string.Equals(SessionManager.CurrentRole, "Cashier", StringComparison.OrdinalIgnoreCase);
+
+            if (isCashier)
+            {
+                btnAdd.Visible = false;
+                btnUpdate.Visible = false;
+                btnDelete.Visible = false;
+
+                txtBarcode.ReadOnly = true;
+                txtProductName.ReadOnly = true;
+                txtPrice.ReadOnly = true;
+                txtStockQuantity.ReadOnly = true;
+                cboCategory.Enabled = false;
+
+                lblRoleInfo.Text = "Quyền: Chỉ xem";
+                lblRoleInfo.BackColor = Color.FromArgb(241, 245, 249);
+                lblRoleInfo.ForeColor = Color.FromArgb(71, 85, 105);
+            }
+            else if (!isAdmin)
             {
                 btnDelete.Enabled = false;
                 btnDelete.BackColor = Color.FromArgb(148, 163, 184);

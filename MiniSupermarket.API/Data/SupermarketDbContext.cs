@@ -17,6 +17,13 @@ namespace MiniSupermarket.API.Data
         public DbSet<OrderDetail> OrderDetails { get; set; }
         public DbSet<DailyReport> DailyReports { get; set; }
 
+        // Cấu hình mặc định precision(18, 2) cho toàn bộ các trường decimal trong SQL Server
+        protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+        {
+            configurationBuilder.Properties<decimal>()
+                .HavePrecision(18, 2);
+        }
+
         // Cấu hình dữ liệu mồi ban đầu (Data Seeding) cho Tạp hóa Tiện lợi Minh Khang
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -53,7 +60,8 @@ namespace MiniSupermarket.API.Data
                         CustomerId = 1,
                         CustomerName = "Nguyễn Văn A",
                         PhoneNumber = "0901122334",
-                        MembershipRank = "Vàng",
+                        Address = "25 Đường Hai Bà Trưng, Phường Sài Gòn, TP. Hồ Chí Minh",
+                        MembershipRank = "Bạc",
                         RewardPoints = 150
                     },
                     new Customer
@@ -61,7 +69,8 @@ namespace MiniSupermarket.API.Data
                         CustomerId = 2,
                         CustomerName = "Trần Thị B",
                         PhoneNumber = "0918877665",
-                        MembershipRank = "Bạc",
+                        Address = "68 Đường Pasteur, Phường Sài Gòn, TP. Hồ Chí Minh",
+                        MembershipRank = "Chuẩn",
                         RewardPoints = 50
                     },
                     new Customer
@@ -69,6 +78,7 @@ namespace MiniSupermarket.API.Data
                         CustomerId = 3,
                         CustomerName = "Lê Văn C",
                         PhoneNumber = "0983344556",
+                        Address = "90 Đường Cách Mạng Tháng Tám, Phường Xuân Hòa, TP. Hồ Chí Minh",
                         MembershipRank = "Chuẩn",
                         RewardPoints = 10
                     },
@@ -77,6 +87,7 @@ namespace MiniSupermarket.API.Data
                         CustomerId = 4,
                         CustomerName = "Khách lẻ",
                         PhoneNumber = "0000000000",
+                        Address = "Mua trực tiếp tại cửa hàng",
                         MembershipRank = "Chuẩn",
                         RewardPoints = 0
                     },
@@ -203,22 +214,22 @@ namespace MiniSupermarket.API.Data
                     .OnDelete(DeleteBehavior.Restrict);
 
                 entity.HasData(
-                    new Order { OrderId = 1, OrderCode = "HD20261201-001", OrderDate = new DateTime(2026, 12, 1, 9, 15, 0), TotalItems = 3, FinalAmount = 213000, CashierUsername = "cashier", CustomerId = 1 },
-                    new Order { OrderId = 2, OrderCode = "HD20261202-001", OrderDate = new DateTime(2026, 12, 2, 10, 20, 0), TotalItems = 15, FinalAmount = 70000, CashierUsername = "cashier", CustomerId = 2 },
-                    new Order { OrderId = 3, OrderCode = "HD20261203-001", OrderDate = new DateTime(2026, 12, 3, 14, 5, 0), TotalItems = 4, FinalAmount = 44000, CashierUsername = "cashier01", CustomerId = 4 },
-                    new Order { OrderId = 4, OrderCode = "HD20261204-001", OrderDate = new DateTime(2026, 12, 4, 16, 40, 0), TotalItems = 2, FinalAmount = 143000, CashierUsername = "cashier02", CustomerId = 3 },
-                    new Order { OrderId = 5, OrderCode = "HD20261205-001", OrderDate = new DateTime(2026, 12, 5, 8, 50, 0), TotalItems = 3, FinalAmount = 33000, CashierUsername = "cashier", CustomerId = 4 },
-                    new Order { OrderId = 6, OrderCode = "HD20261206-001", OrderDate = new DateTime(2026, 12, 6, 11, 10, 0), TotalItems = 2, FinalAmount = 84000, CashierUsername = "cashier01", CustomerId = 1 },
-                    new Order { OrderId = 7, OrderCode = "HD20261207-001", OrderDate = new DateTime(2026, 12, 7, 15, 30, 0), TotalItems = 3, FinalAmount = 76000, CashierUsername = "cashier02", CustomerId = 2 },
-                    new Order { OrderId = 8, OrderCode = "HD20261208-001", OrderDate = new DateTime(2026, 12, 8, 17, 25, 0), TotalItems = 8, FinalAmount = 58000, CashierUsername = "cashier", CustomerId = 4 },
-                    new Order { OrderId = 9, OrderCode = "HD20261209-001", OrderDate = new DateTime(2026, 12, 9, 9, 0, 0), TotalItems = 2, FinalAmount = 36000, CashierUsername = "admin", CustomerId = 3 },
-                    new Order { OrderId = 10, OrderCode = "HD20261210-001", OrderDate = new DateTime(2026, 12, 10, 18, 15, 0), TotalItems = 2, FinalAmount = 330000, CashierUsername = "cashier", CustomerId = 1 },
-                    new Order { OrderId = 11, OrderCode = "HD20261211-001", OrderDate = new DateTime(2026, 12, 11, 10, 45, 0), TotalItems = 4, FinalAmount = 20000, CashierUsername = "cashier03", CustomerId = 4 },
-                    new Order { OrderId = 12, OrderCode = "HD20261212-001", OrderDate = new DateTime(2026, 12, 12, 13, 20, 0), TotalItems = 6, FinalAmount = 27000, CashierUsername = "cashier01", CustomerId = 2 },
-                    new Order { OrderId = 13, OrderCode = "HD20261213-001", OrderDate = new DateTime(2026, 12, 13, 19, 5, 0), TotalItems = 3, FinalAmount = 30000, CashierUsername = "cashier02", CustomerId = 4 },
-                    new Order { OrderId = 14, OrderCode = "HD20261214-001", OrderDate = new DateTime(2026, 12, 14, 15, 0, 0), TotalItems = 2, FinalAmount = 56000, CashierUsername = "cashier03", CustomerId = 3 },
-                    new Order { OrderId = 15, OrderCode = "HD20261215-001", OrderDate = new DateTime(2026, 12, 15, 20, 10, 0), TotalItems = 1, FinalAmount = 115000, CashierUsername = "cashier", CustomerId = 4 },
-                    new Order { OrderId = 16, OrderCode = "HD20261216-001", OrderDate = new DateTime(2026, 12, 16, 18, 30, 0), TotalItems = 2, FinalAmount = 72000, CashierUsername = "cashier08", CustomerId = 10 }
+                    new Order { OrderId = 1, OrderCode = "HD20261201-001", CreatedDate = new DateTime(2026, 12, 1, 9, 15, 0), TotalItems = 3, FinalAmount = 213000, RewardPoints = 21, CashierUsername = "cashier", CustomerId = 1 },
+                    new Order { OrderId = 2, OrderCode = "HD20261202-001", CreatedDate = new DateTime(2026, 12, 2, 10, 20, 0), TotalItems = 15, FinalAmount = 70000, RewardPoints = 7, CashierUsername = "cashier", CustomerId = 2 },
+                    new Order { OrderId = 3, OrderCode = "HD20261203-001", CreatedDate = new DateTime(2026, 12, 3, 14, 5, 0), TotalItems = 4, FinalAmount = 44000, RewardPoints = 4, CashierUsername = "cashier01", CustomerId = 4 },
+                    new Order { OrderId = 4, OrderCode = "HD20261204-001", CreatedDate = new DateTime(2026, 12, 4, 16, 40, 0), TotalItems = 2, FinalAmount = 143000, RewardPoints = 14, CashierUsername = "cashier02", CustomerId = 3 },
+                    new Order { OrderId = 5, OrderCode = "HD20261205-001", CreatedDate = new DateTime(2026, 12, 5, 8, 50, 0), TotalItems = 3, FinalAmount = 33000, RewardPoints = 3, CashierUsername = "cashier", CustomerId = 4 },
+                    new Order { OrderId = 6, OrderCode = "HD20261206-001", CreatedDate = new DateTime(2026, 12, 6, 11, 10, 0), TotalItems = 2, FinalAmount = 84000, RewardPoints = 8, CashierUsername = "cashier01", CustomerId = 1 },
+                    new Order { OrderId = 7, OrderCode = "HD20261207-001", CreatedDate = new DateTime(2026, 12, 7, 15, 30, 0), TotalItems = 3, FinalAmount = 76000, RewardPoints = 7, CashierUsername = "cashier02", CustomerId = 2 },
+                    new Order { OrderId = 8, OrderCode = "HD20261208-001", CreatedDate = new DateTime(2026, 12, 8, 17, 25, 0), TotalItems = 8, FinalAmount = 58000, RewardPoints = 5, CashierUsername = "cashier", CustomerId = 4 },
+                    new Order { OrderId = 9, OrderCode = "HD20261209-001", CreatedDate = new DateTime(2026, 12, 9, 9, 0, 0), TotalItems = 2, FinalAmount = 36000, RewardPoints = 3, CashierUsername = "admin", CustomerId = 3 },
+                    new Order { OrderId = 10, OrderCode = "HD20261210-001", CreatedDate = new DateTime(2026, 12, 10, 18, 15, 0), TotalItems = 2, FinalAmount = 330000, RewardPoints = 33, CashierUsername = "cashier", CustomerId = 1 },
+                    new Order { OrderId = 11, OrderCode = "HD20261211-001", CreatedDate = new DateTime(2026, 12, 11, 10, 45, 0), TotalItems = 4, FinalAmount = 20000, RewardPoints = 2, CashierUsername = "cashier03", CustomerId = 4 },
+                    new Order { OrderId = 12, OrderCode = "HD20261212-001", CreatedDate = new DateTime(2026, 12, 12, 13, 20, 0), TotalItems = 6, FinalAmount = 27000, RewardPoints = 2, CashierUsername = "cashier01", CustomerId = 2 },
+                    new Order { OrderId = 13, OrderCode = "HD20261213-001", CreatedDate = new DateTime(2026, 12, 13, 19, 5, 0), TotalItems = 3, FinalAmount = 30000, RewardPoints = 3, CashierUsername = "cashier02", CustomerId = 4 },
+                    new Order { OrderId = 14, OrderCode = "HD20261214-001", CreatedDate = new DateTime(2026, 12, 14, 15, 0, 0), TotalItems = 2, FinalAmount = 56000, RewardPoints = 5, CashierUsername = "cashier03", CustomerId = 3 },
+                    new Order { OrderId = 15, OrderCode = "HD20261215-001", CreatedDate = new DateTime(2026, 12, 15, 20, 10, 0), TotalItems = 1, FinalAmount = 115000, RewardPoints = 11, CashierUsername = "cashier", CustomerId = 4 },
+                    new Order { OrderId = 16, OrderCode = "HD20261216-001", CreatedDate = new DateTime(2026, 12, 16, 18, 30, 0), TotalItems = 2, FinalAmount = 72000, RewardPoints = 7, CashierUsername = "cashier08", CustomerId = 10 }
                 );
             });
 

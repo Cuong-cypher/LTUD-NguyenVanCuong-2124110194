@@ -34,13 +34,13 @@ namespace MiniSupermarket.API.Services
             if (fromDate.HasValue)
             {
                 var start = fromDate.Value.Date;
-                query = query.Where(o => o.OrderDate >= start);
+                query = query.Where(o => o.CreatedDate >= start);
             }
 
             if (toDate.HasValue)
             {
                 var endExclusive = toDate.Value.Date.AddDays(1);
-                query = query.Where(o => o.OrderDate < endExclusive);
+                query = query.Where(o => o.CreatedDate < endExclusive);
             }
 
             if (!string.IsNullOrWhiteSpace(cashierUsername))
@@ -62,7 +62,7 @@ namespace MiniSupermarket.API.Services
 
             var totalCount = await query.CountAsync();
             var items = await query
-                .OrderByDescending(o => o.OrderDate)
+                .OrderByDescending(o => o.CreatedDate)
                 .ThenByDescending(o => o.OrderId)
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
@@ -70,7 +70,7 @@ namespace MiniSupermarket.API.Services
                 {
                     OrderId = o.OrderId,
                     OrderCode = o.OrderCode,
-                    OrderDate = o.OrderDate,
+                    OrderDate = o.CreatedDate,
                     TotalItems = o.TotalItems,
                     FinalAmount = o.FinalAmount,
                     CashierUsername = o.CashierUsername,
@@ -105,7 +105,7 @@ namespace MiniSupermarket.API.Services
             {
                 OrderId = order.OrderId,
                 OrderCode = order.OrderCode,
-                OrderDate = order.OrderDate,
+                OrderDate = order.CreatedDate,
                 TotalItems = order.TotalItems,
                 FinalAmount = order.FinalAmount,
                 CashierUsername = order.CashierUsername,
@@ -218,12 +218,16 @@ namespace MiniSupermarket.API.Services
                 var now = DateTime.Now;
                 var orderCode = await GenerateUniqueOrderCodeAsync(now);
 
+                // Quy tắc tích điểm: 1 điểm cho mỗi 10.000đ trên FinalAmount
+                int earnedPoints = (int)(finalAmount / 10000m);
+
                 var order = new Order
                 {
                     OrderCode = orderCode,
-                    OrderDate = now,
+                    CreatedDate = now,
                     TotalItems = totalItems,
                     FinalAmount = finalAmount,
+                    RewardPoints = earnedPoints,
                     CashierUsername = string.IsNullOrWhiteSpace(cashierUsername) ? "system" : cashierUsername.Trim(),
                     CustomerId = customer.CustomerId,
                     OrderDetails = details
@@ -231,8 +235,6 @@ namespace MiniSupermarket.API.Services
 
                 _context.Orders.Add(order);
 
-                // Quy tắc tích điểm: 1 điểm cho mỗi 10.000đ trên FinalAmount
-                int earnedPoints = (int)(finalAmount / 10000m);
                 customer.RewardPoints += earnedPoints;
                 customer.MembershipRank = CalculateMembershipRank(customer.RewardPoints, customer.MembershipRank);
 
@@ -249,7 +251,7 @@ namespace MiniSupermarket.API.Services
                 {
                     OrderId = order.OrderId,
                     OrderCode = order.OrderCode,
-                    OrderDate = order.OrderDate,
+                    OrderDate = order.CreatedDate,
                     TotalItems = order.TotalItems,
                     FinalAmount = order.FinalAmount,
                     CashierUsername = order.CashierUsername,

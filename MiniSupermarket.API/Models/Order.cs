@@ -16,12 +16,14 @@ namespace MiniSupermarket.API.Models
         [Column(TypeName = "varchar(30)")]
         public string OrderCode { get; set; } = string.Empty;
 
-        public DateTime OrderDate { get; set; } = DateTime.Now;
+        public DateTime CreatedDate { get; set; } = DateTime.Now;
 
         public int TotalItems { get; set; }
 
         [Column(TypeName = "decimal(18,2)")]
         public decimal FinalAmount { get; set; }
+
+        public int RewardPoints { get; set; }
 
         [Required(ErrorMessage = "Tên thu ngân không được để trống!")]
         [StringLength(50)]
